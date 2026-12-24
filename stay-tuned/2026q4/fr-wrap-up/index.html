@@ -322,6 +322,7 @@ footer.bottom .ai-line img{height:22px;width:auto;opacity:.85}
 .focus span.ft{font-size:clamp(11.5px,1.25vw,15px);line-height:1.4}
 .focus .recchip{display:inline-block;margin-top:6px;font:inherit;font-weight:500;font-size:clamp(10px,1vw,12.5px);color:var(--accent);background:var(--card-bg);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
 
+.q-set{font-size:clamp(11px,1vw,13px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 /* quizkeuze */
 .qsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 6px}
 .qset{text-align:left;border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card-bg);display:flex;flex-direction:column;gap:6px;transition:border-color .12s}
@@ -569,6 +570,7 @@ nav.main{flex-wrap:wrap}
 
       <!-- quiz -->
       <section id="quiz" class="card panel hidden">
+        <div class="q-set hidden" id="q-set"></div>
         <div class="q-head"><span class="counter" id="q-counter"></span><button class="btn ghost" id="btn-q-back">‹ <span></span></button></div>
         <div class="q-ctx hidden" id="q-ctx"></div>
         <div class="q-text" id="q-text"></div>
@@ -988,6 +990,8 @@ nav.main{flex-wrap:wrap}
   function askQ(){
     const q = Q[qi];
     $('q-counter').textContent = fmt(U.question_of,{n:qi+1,total:Q.length});
+    /* de reeks (het thema) boven elke vraag: wie vanuit een slide naar de oefeningen springt, ziet waarover ze gaan (Peter 24/12/2026) */
+    { const qs=$('q-set'); const on=SETS.length>1 && curSet && curSet.title; qs.classList.toggle('hidden', !on); if(on) qs.textContent=curSet.title; }
     $('q-text').textContent = q.q;
     if(q.context){ $('q-ctx').innerHTML = (U.q_ctx_label?'<span class="ctx-k">'+esc(U.q_ctx_label)+'</span>':'')+esc(q.context); $('q-ctx').classList.remove('hidden'); } else { $('q-ctx').classList.add('hidden'); $('q-ctx').innerHTML=''; }
     $('opts').innerHTML = q.options.map((o,n)=>'<button class="opt" data-n="'+n+'"><span class="l">'+L[n]+'</span><span>'+esc(o)+'</span></button>').join('');
