@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Leader Module 7 – Your planner</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee8;--bg:#f6f7fa;--card:#fff;--blue:#A2309D;--magenta:#b0307a;--red:#c8323c;--sky:#4fc3ea;--ok:#1f7a4d;--warn:#a15c00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Century Gothic","URW Gothic","Avant Garde",Verdana,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.bar{height:10px;background:linear-gradient(90deg,#25D9FD,#B02DFF 42%,#C9128C 75%,#C91824)}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.7rem;margin:.2em 0 .1em;text-wrap:balance}
+h2{font-size:1.15rem;color:var(--blue);margin:0 0 .6em}
+p.lead{color:var(--muted);margin:.2em 0 1.4em;max-width:62ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 18px}
+label{display:block;font-weight:700;font-size:.92rem;margin:0 0 4px}
+input,select{font:inherit;padding:8px 10px;border:1px solid #aab2c2;border-radius:6px;background:#fff;color:var(--ink);min-height:40px;max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-end}
+.hint{color:var(--muted);font-size:.88rem;margin:.5em 0 0}
+ol.steps{list-style:none;margin:6px 0 0;padding:0}
+ol.steps li{display:grid;grid-template-columns:150px 1fr auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+.date{font-weight:700;font-variant-numeric:tabular-nums}
+.what b{display:block}
+.what span{color:var(--muted);font-size:.9rem}
+.chip{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:#F6E4F5;color:var(--blue)}
+.chip.past{background:#eceef2;color:var(--muted)}
+.chip.soon{background:#fdeed6;color:var(--warn)}
+.chip.jury{background:#f6dcea;color:var(--magenta)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;min-height:44px}
+button.ghost{background:#fff;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.empty{color:var(--muted);padding:6px 0}
+.note{border-left:4px solid var(--warn);background:#fff8ec;padding:8px 12px;margin:12px 0 0;font-size:.92rem}
+ul.meet{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
+ul.meet li{font-variant-numeric:tabular-nums;padding:4px 0;border-bottom:1px dotted var(--line)}
+footer{color:var(--muted);font-size:.86rem;margin-top:18px}
+@media (max-width:600px){ol.steps li{grid-template-columns:1fr auto}.date{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+<p id="backp" hidden style="margin:0 0 6px"><a id="back" href="index.html" style="color:var(--blue);font-weight:700;text-decoration:none">‹ Back to the module</a></p>
+<h1>Your planner</h1>
+<p class="lead">Fill in the date of your jury session. The planner shows when each step is due and lets you put the deadlines and your promotor sessions in your own calendar.</p>
+
+<section aria-labelledby="h-date">
+  <h2 id="h-date">1. Your jury session</h2>
+  <div class="row">
+    <div><label for="jury">Date of the jury session</label><input type="date" id="jury"></div>
+  </div>
+  <p class="hint">DPI confirms the date of your jury session by email.</p>
+</section>
+
+<section aria-labelledby="h-dead">
+  <h2 id="h-dead">2. Your deadlines</h2>
+  <div id="deadlines" aria-live="polite"><p class="empty">Fill in your jury date to see your deadlines.</p></div>
+  <div class="actions"><button id="dl-deadlines" disabled>Add the deadlines to my calendar (.ics)</button></div>
+  <p class="hint">Hand in your board proposal to your promotor in good time before the go/no go. Agree on that date together.</p>
+</section>
+
+<section aria-labelledby="h-prom">
+  <h2 id="h-prom">3. Sessions with your promotor</h2>
+  <p class="hint" style="margin-top:0">You meet your promotor at least three times. Propose a rhythm; the planner lists the sessions up to the go/no go.</p>
+  <div class="row" style="margin-top:12px">
+    <div><label for="first">First session</label><input type="date" id="first"></div>
+    <div><label for="every">Every</label><select id="every"><option value="2">2 weeks</option><option value="3">3 weeks</option><option value="4" selected>4 weeks</option><option value="6">6 weeks</option></select></div>
+    <div><label for="time">Start</label><input type="time" id="time" value="16:00"></div>
+    <div><label for="dur">Length</label><select id="dur"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option></select></div>
+    <div><label for="mail">Email of your promotor (optional)</label><input type="email" id="mail" placeholder="name@example.com" autocomplete="off"></div>
+  </div>
+  <div id="meetings" aria-live="polite"></div>
+  <div class="actions">
+    <button id="dl-meetings" disabled>Add the sessions to my calendar (.ics)</button>
+    <button id="mailto" class="ghost" disabled>Prepare an email to my promotor</button>
+  </div>
+  <p class="hint">The calendar file does not send an invitation by itself. Open it in your calendar and invite your promotor from there, or send the prepared email and attach the file.</p>
+</section>
+
+<footer>Nothing you fill in here is stored or sent. The planner works in your browser only.</footer>
+</main>
+
+<script>
+"use strict";
+(function(){if(typeof document==="undefined")return;var m=/[?&]back=(\d+)/.exec(location.search);if(m){var a=document.getElementById("back");a.href="index.html?slide="+m[1];document.getElementById("backp").hidden=false;}})();
+var DAY=86400000;
+function parseISO(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pad(n){return (n<10?"0":"")+n;}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function addMonths(d,n){var day=d.getDate(),r=new Date(d.getFullYear(),d.getMonth()+n,1);var last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(day,last));return r;}
+function daysBetween(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);}
+function fmt(d){return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}
+
+function deadlines(jury){return [
+ {id:"mentor",date:addMonths(jury,-6),title:"Mentor session",text:"Have your orientation session with your mentor by this date.",alarm:14},
+ {id:"promotor",date:addMonths(jury,-5),title:"Start with your promotor",text:"Have your first promotor session by this date.",alarm:14},
+ {id:"gonogo",date:addDays(jury,-42),title:"Go/no go from your promotor",text:"Your promotor records the go/no go. Hand in your board proposal in good time before this date.",alarm:14},
+ {id:"dryrun",date:addDays(jury,-14),title:"Dry run",text:"Rehearse your presentation with DPI by this date.",alarm:7},
+ {id:"submit",date:addDays(jury,-7),title:"Submit board proposal and presentation",text:"Upload the final versions. The jury receives your board proposal.",alarm:3},
+ {id:"jury",date:jury,title:"Jury session",text:"Present and defend your board proposal.",alarm:1}];}
+
+function meetings(first,everyWeeks,goNoGo){var out=[],d=first;while(d<=goNoGo&&out.length<40){out.push(d);d=addDays(d,everyWeeks*7);}return out;}
+
+function esc(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function ymd(d){return ""+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+function stamp(now){return now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+"Z";}
+function fold(line){var out=[];while(line.length>73){out.push(line.slice(0,73));line=" "+line.slice(73);}out.push(line);return out;}
+function wrapCal(events){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DPI//Security Leader Module 7 planner//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"].concat(events,["END:VCALENDAR"]);var f=[];L.forEach(function(l){fold(l).forEach(function(x){f.push(x);});});return f.join("\r\n")+"\r\n";}
+function icsDeadlines(list,now){var ev=[];list.forEach(function(x){ev.push("BEGIN:VEVENT","UID:m7-"+x.id+"-"+ymd(x.date)+"@dp-institute.eu","DTSTAMP:"+stamp(now),"DTSTART;VALUE=DATE:"+ymd(x.date),"DTEND;VALUE=DATE:"+ymd(addDays(x.date,1)),"SUMMARY:"+esc("Security Leader M7 – "+x.title),"DESCRIPTION:"+esc(x.text),"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(x.title),"TRIGGER:-P"+x.alarm+"D","END:VALARM","END:VEVENT");});return wrapCal(ev);}
+function icsMeetings(dates,time,minutes,mail,now){var t=/^(\d{2}):(\d{2})$/.exec(time)||[0,"16","00"],ev=[];dates.forEach(function(d,i){var s=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+t[1],+t[2]),e=new Date(s.getTime()+minutes*60000);function loc(x){return ymd(x)+"T"+pad(x.getHours())+pad(x.getMinutes())+"00";}ev.push("BEGIN:VEVENT","UID:m7-promotor-"+ymd(d)+"-"+(i+1)+"@dp-institute.eu","DTSTAMP:"+stamp(now),"DTSTART:"+loc(s),"DTEND:"+loc(e),"SUMMARY:"+esc("Security Leader M7 – promotor session "+(i+1)),"DESCRIPTION:"+esc("1:1 session on the board proposal."));if(mail)ev.push("ATTENDEE;CN=Promotor;ROLE=REQ-PARTICIPANT;RSVP=TRUE:mailto:"+mail);ev.push("END:VEVENT");});return wrapCal(ev);}
+function mailBody(dates,time,minutes,goNoGo){var l=["Hello,","","I would like to plan our promotor sessions for my Security Leader Module 7 board proposal.","My proposal, each time at "+time+" for "+minutes+" minutes:",""];dates.forEach(function(d,i){l.push((i+1)+". "+fmt(d));});l.push("","Your go/no go is due on "+fmt(goNoGo)+". I will hand in my board proposal in good time before that date; can we agree on that date too?","","Kind regards");return l.join("\n");}
+
+if(typeof document!=="undefined"){(function(){
+ var $=function(id){return document.getElementById(id);},state={};
+ function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+ function save(name,text){var b=new Blob([text],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+ function render(){
+  var jury=parseISO($("jury").value),box=$("deadlines");
+  if(!jury){box.innerHTML='<p class="empty">Fill in your jury date to see your deadlines.</p>';$("dl-deadlines").disabled=true;state={};renderMeet();return;}
+  var list=deadlines(jury),t=today(),ol=document.createElement("ol");ol.className="steps";
+  list.forEach(function(x){var li=document.createElement("li"),n=daysBetween(t,x.date),c="chip",label;
+   if(n<0){c+=" past";label="Passed";}else if(n===0){c+=" soon";label="Today";}else{if(n<=14)c+=" soon";label=n+(n===1?" day":" days")+" left";}
+   if(x.id==="jury"&&n>=0)c="chip jury";
+   var d=document.createElement("div");d.className="date";d.textContent=fmt(x.date);
+   var w=document.createElement("div");w.className="what";var b=document.createElement("b");b.textContent=x.title;var s=document.createElement("span");s.textContent=x.text;w.appendChild(b);w.appendChild(s);
+   var ch=document.createElement("span");ch.className=c;ch.textContent=label;li.appendChild(d);li.appendChild(w);li.appendChild(ch);ol.appendChild(li);});
+  box.innerHTML="";box.appendChild(ol);
+  if(daysBetween(t,jury)<0){var p=document.createElement("p");p.className="note";p.textContent="This jury date is in the past. Check the date.";box.appendChild(p);}
+  state.list=list;state.goNoGo=list[2].date;$("dl-deadlines").disabled=false;
+  if(!$("first").value||$("first").dataset.auto==="1"){var f=list[1].date;if(f<t)f=t;if(f>state.goNoGo)f=state.goNoGo;$("first").value=iso(f);$("first").dataset.auto="1";}
+  renderMeet();
+ }
+ function renderMeet(){
+  var box=$("meetings"),first=parseISO($("first").value);box.innerHTML="";state.meet=null;
+  $("dl-meetings").disabled=true;$("mailto").disabled=true;
+  if(!state.goNoGo||!first)return;
+  var m=meetings(first,+$("every").value,state.goNoGo);
+  if(!m.length){var p0=document.createElement("p");p0.className="note";p0.textContent="The first session falls after the go/no go ("+fmt(state.goNoGo)+"). Choose an earlier date.";box.appendChild(p0);return;}
+  var ul=document.createElement("ul");ul.className="meet";m.forEach(function(d,i){var li=document.createElement("li");li.textContent=(i+1)+".  "+fmt(d);ul.appendChild(li);});box.appendChild(ul);
+  if(m.length<3){var p=document.createElement("p");p.className="note";p.textContent="This gives "+m.length+(m.length===1?" session":" sessions")+" before the go/no go. You need at least three: start earlier or meet more often.";box.appendChild(p);}
+  state.meet=m;$("dl-meetings").disabled=false;$("mailto").disabled=false;
+ }
+ $("jury").addEventListener("input",render);
+ $("first").addEventListener("input",function(){this.dataset.auto="0";renderMeet();});
+ ["every","time","dur"].forEach(function(id){$(id).addEventListener("input",renderMeet);});
+ $("dl-deadlines").addEventListener("click",function(){if(state.list)save("security-leader-m7-deadlines.ics",icsDeadlines(state.list,new Date()));});
+ $("dl-meetings").addEventListener("click",function(){if(state.meet){var mail=$("mail").validity.valid?$("mail").value.trim():"";save("security-leader-m7-promotor-sessions.ics",icsMeetings(state.meet,$("time").value,+$("dur").value,mail,new Date()));}});
+ $("mailto").addEventListener("click",function(){if(!state.meet)return;var mail=$("mail").validity.valid?$("mail").value.trim():"";location.href="mailto:"+encodeURIComponent(mail)+"?subject="+encodeURIComponent("Security Leader Module 7 – our promotor sessions")+"&body="+encodeURIComponent(mailBody(state.meet,$("time").value,+$("dur").value,state.goNoGo));});
+})();}
+</script>
+</body>
+</html>
